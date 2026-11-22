@@ -4,7 +4,6 @@ import Services from '../components/Services/Services'
 import FeaturesSuite from '../components/FeaturesSuite/FeaturesSuite'
 import Portfolio from '../components/Portfolio/Portfolio'
 import WhyChooseUs from '../components/WhyChooseUs/WhyChooseUs'
-import Testimonials from '../components/Testimonials/Testimonials'
 import Process from '../components/Process/Process'
 import About from '../components/About/About'
 import FAQ from '../components/FAQ/FAQ'
@@ -20,7 +19,6 @@ export default function HomePage({ currency, setCurrency }) {
       <FeaturesSuite />
       <Portfolio />
       <WhyChooseUs />
-      <Testimonials />
       <Process />
       <About />
       <FAQ />
