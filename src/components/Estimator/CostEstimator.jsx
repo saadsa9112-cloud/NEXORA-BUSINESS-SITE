@@ -340,7 +340,7 @@ export default function CostEstimator({ currency = 'PKR', setCurrency }) {
           </div>
 
           <div class="footer">
-            NEXORA DIGITAL • Website: https://nexorabyhms.netlify.app • Email: sales.nexorahms@gmail.com • WhatsApp: +92 345 3937195
+            NEXORA DIGITAL • Website: https://nexorabyhms.netlify.app • Email: sales.nexorahms@gmail.com
           </div>
 
           <script>

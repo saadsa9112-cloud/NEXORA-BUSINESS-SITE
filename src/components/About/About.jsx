@@ -53,23 +53,21 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Direct Founder Contacts */}
+              {/* Direct Founder Contact (Email Only) */}
               <div className="flex items-center gap-2.5 flex-wrap">
                 <a
-                  href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Hello Saad, I want to discuss a project with you.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Project Discussion — NEXORA DIGITAL')}`}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0066FF] text-white text-xs sm:text-sm font-semibold hover:bg-blue-600 transition-all shadow-xs cursor-pointer"
                 >
-                  <MessageSquare size={15} />
-                  <span>Chat on WhatsApp</span>
+                  <Mail size={15} />
+                  <span>Email Founder Directly</span>
                 </a>
                 <a
-                  href={`tel:${CONTACT.phone.replace(/[^0-9]/g, '')}`}
+                  href={`mailto:${CONTACT.email}`}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#131B2E] border border-[#E5EAF1] dark:border-white/10 text-[#0B1020] dark:text-white text-xs sm:text-sm font-semibold hover:bg-gray-100 dark:hover:bg-white/5 transition-all shadow-2xs"
                 >
-                  <Phone size={14} className="text-[#0066FF] dark:text-[#38BDF8]" />
-                  <span>{CONTACT.phone}</span>
+                  <Mail size={14} className="text-[#0066FF] dark:text-[#38BDF8]" />
+                  <span>{CONTACT.email}</span>
                 </a>
               </div>
             </div>

@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
   { label: 'AI Tools', href: '#ai-tools' },
+  { label: 'File Converter', href: '#file-converter' },
 ]
 
 export const SERVICES = [
@@ -425,13 +426,12 @@ export const FAQ_ITEMS = [
 ]
 
 export const CONTACT = {
-  phone: '0345-3937195',
-  whatsapp: '923453937195',
   email: 'sales.nexorahms@gmail.com',
   domain: 'nexorabyhms.netlify.app',
   facebook: 'https://www.facebook.com/profile.php?id=61592546954736',
   instagram: 'https://www.instagram.com/nexorabyhms',
-  whatsappMessage: encodeURIComponent(
+  emailSubject: encodeURIComponent('Project Inquiry — NEXORA DIGITAL'),
+  emailBody: encodeURIComponent(
     "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project."
   ),
 }

@@ -157,7 +157,7 @@ export const generateB2BInvoicePDF = (project) => {
           <p style="font-size: 16px;">NEXORA DIGITAL</p>
           <p>Karachi, Pakistan 🇵🇰</p>
           <p>Email: sales.nexorahms@gmail.com</p>
-          <p>WhatsApp: +92 345 3937195</p>
+          <p>Web: https://nexorabyhms.netlify.app</p>
         </div>
       </div>
 

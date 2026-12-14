@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, CheckCircle, AlertCircle, MessageCircle, Phone, Mail } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle, Mail } from 'lucide-react'
 import { SERVICES_LIST, BUDGET_RANGES_PKR, BUDGET_RANGES_USD, CONTACT } from '../../data/siteData'
 import { getRealVisitorGeo } from '../../utils/geoTracker'
 import MagneticButton from '../Motion/MagneticButton'
@@ -23,19 +23,10 @@ function validate(fields) {
   if (!fields.fullName.trim()) {
     errors.fullName = 'Please enter your name.'
   }
-  
-  if (!fields.whatsapp.trim()) {
-    errors.whatsapp = 'Please enter your WhatsApp number.'
-  } else {
-    const cleaned = fields.whatsapp.replace(/[\s\-\(\)]/g, '')
-    const isPakistaniFormat = /^(?:\+92|92|0)?3\d{9}$/.test(cleaned)
-    const isGeneralPhone = /^\+?\d{10,15}$/.test(cleaned)
-    if (!isPakistaniFormat && !isGeneralPhone) {
-      errors.whatsapp = 'Please enter a valid WhatsApp number.'
-    }
-  }
 
-  if (fields.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
+  if (!fields.email.trim()) {
+    errors.email = 'Please enter your email address.'
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
     errors.email = 'Please enter a valid email address.'
   }
 
@@ -162,9 +153,14 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
       errors[name] ? 'border-red-400 bg-red-50/50 dark:bg-red-950/20' : ''
     }`
 
-  const waFormattedText = lastSubmitted
-    ? encodeURIComponent(`Hello NEXORA DIGITAL! 👋 I just submitted a project quote request.\n\n👤 Full Name: ${lastSubmitted.fullName}\n🏢 Business: ${lastSubmitted.businessName || 'N/A'}\n📱 WhatsApp: ${lastSubmitted.whatsapp}\n🛠️ Service Requested: ${lastSubmitted.service}\n💰 Target Budget: ${lastSubmitted.budget || 'N/A'}\n\n📝 Project Scope & Details:\n${lastSubmitted.details}`)
-    : CONTACT.whatsappMessage
+  const emailSubject = encodeURIComponent(
+    lastSubmitted
+      ? `Project Quote Request: ${lastSubmitted.service} — ${lastSubmitted.fullName}`
+      : 'Project Inquiry — NEXORA DIGITAL'
+  )
+  const emailBody = lastSubmitted
+    ? encodeURIComponent(`Hello NEXORA DIGITAL!\n\nFull Name: ${lastSubmitted.fullName}\nBusiness: ${lastSubmitted.businessName || 'N/A'}\nEmail: ${lastSubmitted.email}\nService Requested: ${lastSubmitted.service}\nTarget Budget: ${lastSubmitted.budget || 'N/A'}\n\nProject Scope & Details:\n${lastSubmitted.details}`)
+    : CONTACT.emailBody
 
   return (
     <section
@@ -186,18 +182,8 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
               Ready to initiate your digital transformation? Outline your project requirements below to receive a comprehensive technical proposal and scope breakdown within 24 hours.
             </p>
 
-            {/* Direct Contact Details */}
+            {/* Direct Contact Details (Email Only) */}
             <div className="flex flex-col gap-4">
-              <a
-                href={`tel:${CONTACT.phone}`}
-                className="flex items-center gap-3 text-[#4B5563] dark:text-slate-300 hover:text-[#0066FF] dark:hover:text-[#38BDF8] transition-colors duration-200 text-sm group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#131B2E] text-[#0066FF] dark:text-[#38BDF8] border border-blue-100 dark:border-blue-500/20 shadow-xs group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center flex-shrink-0 transition-all">
-                  <Phone size={18} />
-                </div>
-                <span className="font-bold text-[#0B1020] dark:text-white group-hover:text-[#0066FF] dark:group-hover:text-[#38BDF8] transition-colors">{CONTACT.phone}</span>
-              </a>
-
               <a
                 href={`mailto:${CONTACT.email}`}
                 className="flex items-center gap-3 text-[#4B5563] dark:text-slate-300 hover:text-[#0066FF] dark:hover:text-[#38BDF8] transition-colors duration-200 text-sm group"
@@ -229,9 +215,9 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
                     <div className="w-16 h-16 rounded-full bg-green-50 border border-green-200 flex items-center justify-center mx-auto mb-6">
                       <CheckCircle size={36} className="text-green-600" aria-hidden="true" />
                     </div>
-                    <h3 className="text-2xl font-bold text-[#0B1020] mb-3">Request Sent Successfully</h3>
-                    <p className="text-[#4B5563] text-sm sm:text-base leading-relaxed mb-8 max-w-md mx-auto">
-                      Thanks for reaching out! Your inquiry has been sent to our Founder Admin Portal. You can also send this exact quote summary directly to our executive WhatsApp.
+                    <h3 className="text-2xl font-bold text-[#0B1020] dark:text-white mb-3">Request Sent Successfully</h3>
+                    <p className="text-[#4B5563] dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-md mx-auto">
+                      Thanks for reaching out! Your inquiry has been sent to our Founder Admin Portal. You can also email this exact quote summary directly to our inbox.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-4">
                       <button
@@ -246,13 +232,11 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
                         Send Another Inquiry
                       </button>
                       <a
-                        href={`https://wa.me/${CONTACT.whatsapp}?text=${waFormattedText}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-md cursor-pointer"
+                        href={`mailto:${CONTACT.email}?subject=${emailSubject}&body=${emailBody}`}
+                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-white dark:bg-[#131B2E] border border-[#E5EAF1] dark:border-white/15 hover:border-[#0066FF] text-[#0B1020] dark:text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-xs cursor-pointer"
                       >
-                        <MessageCircle size={16} aria-hidden="true" />
-                        Send Full Details to WhatsApp →
+                        <Mail size={16} aria-hidden="true" />
+                        Email Full Details →
                       </a>
                     </div>
                   </motion.div>
@@ -324,35 +308,10 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
                         />
                       </div>
 
-                      {/* 3. WhatsApp Number * */}
-                      <div>
-                        <label htmlFor="whatsapp" className="block text-xs font-semibold uppercase tracking-wider text-[#0B1020] dark:text-white mb-1.5">
-                          WhatsApp Number <span className="text-red-500" aria-label="required">*</span>
-                        </label>
-                        <input
-                          type="tel"
-                          id="whatsapp"
-                          name="whatsapp"
-                          value={fields.whatsapp}
-                          onChange={handleChange}
-                          placeholder="e.g. 03453937195"
-                          autoComplete="tel"
-                          aria-required="true"
-                          aria-invalid={!!errors.whatsapp}
-                          aria-describedby={errors.whatsapp ? 'whatsapp-error' : undefined}
-                          className={inputClass('whatsapp')}
-                        />
-                        {errors.whatsapp && (
-                          <p id="whatsapp-error" role="alert" className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
-                            <AlertCircle size={12} aria-hidden="true" /> {errors.whatsapp}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* 4. Email */}
+                      {/* 3. Email Address * */}
                       <div className="sm:col-span-2">
                         <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#0B1020] dark:text-white mb-1.5">
-                          Email Address
+                          Email Address <span className="text-red-500" aria-label="required">*</span>
                         </label>
                         <input
                           type="email"

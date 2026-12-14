@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Gauge, Calculator } from 'lucide-react'
+import { Mail, MapPin, Gauge, Calculator } from 'lucide-react'
 import { NAV_LINKS, SERVICES_LIST, CONTACT } from '../../data/siteData'
 import NexoraBrand from '../NexoraBrand/NexoraBrand'
 
@@ -19,12 +19,17 @@ const LEGAL_LINKS = ['Privacy Policy', 'Terms & Conditions', 'Refund Policy']
 export default function Footer({ onOpenSpeedAudit, onOpenRoi }) {
   const handleNavClick = (href) => {
     const id = href.replace('#', '')
-    if (href === '#ai-tools') {
-      window.location.hash = '#ai-tools'
+    if (href === '#ai-tools' || href === '#file-converter') {
+      window.location.hash = href
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    if (window.location.hash === '#ai-tools' || window.location.pathname === '/ai-tools') {
+    if (
+      window.location.hash === '#ai-tools' ||
+      window.location.pathname === '/ai-tools' ||
+      window.location.hash === '#file-converter' ||
+      window.location.pathname === '/file-converter'
+    ) {
       window.location.hash = href
       setTimeout(() => {
         const el = document.getElementById(id)
@@ -157,15 +162,6 @@ export default function Footer({ onOpenSpeedAudit, onOpenRoi }) {
             <div>
               <h3 className="text-white font-bold text-xs uppercase tracking-wider mb-4">Contact Us</h3>
               <ul className="flex flex-col gap-3.5" role="list">
-                <li>
-                  <a
-                    href={`tel:${CONTACT.phone}`}
-                    className="flex items-start gap-2.5 text-[#A7ADBB] hover:text-[#1F90FF] transition-colors duration-200 text-sm"
-                  >
-                    <Phone size={15} className="mt-0.5 text-[#1F90FF] flex-shrink-0" aria-hidden="true" />
-                    <span>{CONTACT.phone}</span>
-                  </a>
-                </li>
                 <li>
                   <a
                     href={`mailto:${CONTACT.email}`}

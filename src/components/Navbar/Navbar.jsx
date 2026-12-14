@@ -25,6 +25,11 @@ export default function Navbar() {
         setScrolled(window.scrollY > 20)
         return
       }
+      if (window.location.hash === '#file-converter' || window.location.pathname === '/file-converter') {
+        setActiveSection('file-converter')
+        setScrolled(window.scrollY > 20)
+        return
+      }
 
       setScrolled(window.scrollY > 20)
 
@@ -76,13 +81,18 @@ export default function Navbar() {
     const id = href.replace('#', '')
     setActiveSection(id)
 
-    if (href === '#ai-tools') {
-      window.location.hash = '#ai-tools'
+    if (href === '#ai-tools' || href === '#file-converter') {
+      window.location.hash = href
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
 
-    if (window.location.hash === '#ai-tools' || window.location.pathname === '/ai-tools') {
+    if (
+      window.location.hash === '#ai-tools' ||
+      window.location.pathname === '/ai-tools' ||
+      window.location.hash === '#file-converter' ||
+      window.location.pathname === '/file-converter'
+    ) {
       window.location.hash = href
       setTimeout(() => {
         const el = document.getElementById(id)
@@ -257,12 +267,10 @@ export default function Navbar() {
             Get Free Quote →
           </a>
           <a
-            href={`https://wa.me/${CONTACT.whatsapp}?text=${CONTACT.whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#25D366]/10 border border-[#25D366]/30 text-[#16a34a] text-sm font-semibold rounded-xl transition-all duration-200 hover:bg-[#25D366]/20"
+            href={`mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}`}
+            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-white dark:bg-[#0B1020] border border-[#E5EAF1] dark:border-white/15 text-[#0B1020] dark:text-white text-sm font-semibold rounded-xl transition-all duration-200 hover:border-[#0066FF] hover:text-[#0066FF]"
           >
-            WhatsApp Us
+            Email Us
           </a>
         </div>
       </div>

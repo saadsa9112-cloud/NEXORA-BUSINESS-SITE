@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronUp, ChevronDown, X, MessageCircle, Bot, FolderCheck, Sparkles, ArrowRight } from 'lucide-react'
+import { ChevronUp, ChevronDown, X, Mail, Bot, FolderCheck, Sparkles, ArrowRight } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
 
 export default function UnifiedFloatingHub({ onOpenAi, onOpenTracker }) {
@@ -39,9 +39,8 @@ export default function UnifiedFloatingHub({ onOpenAi, onOpenTracker }) {
       if (onOpenAi) onOpenAi()
     } else if (action === 'tracker') {
       if (onOpenTracker) onOpenTracker()
-    } else if (action === 'whatsapp') {
-      const url = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(CONTACT.whatsappMessage)}`
-      window.open(url, '_blank', 'noopener,noreferrer')
+    } else if (action === 'email') {
+      window.location.href = `mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}&body=${CONTACT.emailBody}`
     }
   }
 
@@ -70,26 +69,26 @@ export default function UnifiedFloatingHub({ onOpenAi, onOpenTracker }) {
               <span className="text-[10px] text-gray-400">Select an option</span>
             </div>
 
-            {/* Option 1: WhatsApp Executive Chat */}
+            {/* Option 1: Direct Email Consultation */}
             <motion.button
               whileHover={{ scale: 1.02, x: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => handleSelect('whatsapp')}
-              className="w-full p-3 bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl border border-[#E5EAF1] hover:border-[#25D366] shadow-xl flex items-center justify-between gap-3 transition-all cursor-pointer group text-left"
+              onClick={() => handleSelect('email')}
+              className="w-full p-3 bg-white/95 hover:bg-white backdrop-blur-md rounded-2xl border border-[#E5EAF1] hover:border-[#0066FF] shadow-xl flex items-center justify-between gap-3 transition-all cursor-pointer group text-left"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#25D366] text-white flex items-center justify-center shadow-md shadow-[#25D366]/25 flex-shrink-0 group-hover:scale-110 transition-transform">
-                  <MessageCircle size={20} />
+                <div className="w-10 h-10 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shadow-md shadow-[#0066FF]/25 flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <Mail size={20} />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-[#0B1020] group-hover:text-[#16a34a] transition-colors flex items-center gap-1.5">
-                    <span>WhatsApp Chat</span>
+                  <div className="text-xs font-bold text-[#0B1020] group-hover:text-[#0066FF] transition-colors flex items-center gap-1.5">
+                    <span>Email Us Directly</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
-                  <div className="text-[10px] text-[#6B7280]">Direct Executive Consultation</div>
+                  <div className="text-[10px] text-[#6B7280]">{CONTACT.email}</div>
                 </div>
               </div>
-              <ArrowRight size={14} className="text-slate-400 group-hover:text-[#16a34a] group-hover:translate-x-1 transition-all" />
+              <ArrowRight size={14} className="text-slate-400 group-hover:text-[#0066FF] group-hover:translate-x-1 transition-all" />
             </motion.button>
 
             {/* Option 2: AI Project Assistant */}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FolderCheck, X, Search, CheckCircle2, Clock, ShieldCheck, Code, AlertTriangle, Sparkles, MessageCircle, ArrowRight } from 'lucide-react'
+import { FolderCheck, X, Search, CheckCircle2, Clock, ShieldCheck, Code, AlertTriangle, Sparkles, Mail, ArrowRight } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
 
 // Default approved projects in Nexora Database
@@ -261,13 +261,11 @@ export default function ClientPortalModal({ isOpen: controlledIsOpen, onClose: c
                     <div className="pt-2 border-t border-amber-200/60 flex items-center justify-between">
                       <span className="text-[11px] text-gray-500 font-medium">Have questions about your project?</span>
                       <a
-                        href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Hello Founder Saad, I am trying to track my project with ID: ${notFoundId}. Could you please verify my access?`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3.5 py-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
+                        href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Project Tracker Verification: ${notFoundId}`)}&body=${encodeURIComponent(`Hello Founder Saad, I am trying to track my project with ID: ${notFoundId}. Could you please verify my access?`)}`}
+                        className="px-3.5 py-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
                       >
-                        <MessageCircle size={13} />
-                        <span>WhatsApp Founder →</span>
+                        <Mail size={13} />
+                        <span>Email Founder →</span>
                       </a>
                     </div>
                   </div>

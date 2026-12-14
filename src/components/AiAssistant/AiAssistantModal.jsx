@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Bot, X, MessageSquare, Send, Sparkles, CheckCircle2, ArrowRight, PhoneCall } from 'lucide-react'
+import { Bot, X, Mail, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
 
 export default function AiAssistantModal({ isOpen: controlledIsOpen, onClose: controlledOnClose }) {
@@ -28,15 +28,16 @@ export default function AiAssistantModal({ isOpen: controlledIsOpen, onClose: co
     setTimeline('')
   }
 
-  const handleLaunchWhatsApp = () => {
-    const text = encodeURIComponent(
+  const handleLaunchEmail = () => {
+    const subject = encodeURIComponent(`Project Recommendation: ${selectedService || 'Custom Project'} — NEXORA DIGITAL`)
+    const body = encodeURIComponent(
       `Hello NEXORA DIGITAL! I used your AI Consultation Assistant on your website.\n\n` +
       `• Service Required: ${selectedService || 'Not specified'}\n` +
       `• Budget Range: ${selectedBudget || 'Not specified'}\n` +
       `• Timeline: ${timeline || 'Flexible'}\n\n` +
       `I'd like to discuss my project with your team.`
     )
-    window.open(`https://wa.me/${CONTACT.whatsapp}?text=${text}`, '_blank')
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
     handleClose()
   }
 
@@ -163,11 +164,11 @@ export default function AiAssistantModal({ isOpen: controlledIsOpen, onClose: co
                     <div className="pt-2 flex flex-col gap-2">
                       <button
                         type="button"
-                        onClick={handleLaunchWhatsApp}
-                        className="w-full py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+                        onClick={handleLaunchEmail}
+                        className="w-full py-3 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
                       >
-                        <MessageSquare size={15} />
-                        <span>Chat Instantly on WhatsApp</span>
+                        <Mail size={15} />
+                        <span>Send Proposal Request via Email</span>
                       </button>
 
                       <button

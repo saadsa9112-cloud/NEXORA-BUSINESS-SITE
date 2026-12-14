@@ -28,6 +28,7 @@ if (typeof window !== 'undefined') {
 // Code-split heavy modals and administrative suite for sub-second mobile loads
 const AdminPortalPage = lazy(() => import('./components/Admin/AdminPortalPage'))
 const AiToolsPage = lazy(() => import('./pages/AiToolsPage'))
+const FileConverterPage = lazy(() => import('./pages/FileConverterPage'))
 const WebsiteAuditModal = lazy(() => import('./components/WebsiteAudit/WebsiteAuditModal'))
 const RoiCalculatorModal = lazy(() => import('./components/RoiCalculator/RoiCalculatorModal'))
 const AiAssistantModal = lazy(() => import('./components/AiAssistant/AiAssistantModal'))
@@ -41,6 +42,7 @@ export default function App() {
   const [currency, setCurrency] = useState('PKR')
   const [isAdminPage, setIsAdminPage] = useState(false)
   const [isAiToolsPage, setIsAiToolsPage] = useState(false)
+  const [isFileConverterPage, setIsFileConverterPage] = useState(false)
   const [isSpeedAuditOpen, setIsSpeedAuditOpen] = useState(false)
   const [isRoiOpen, setIsRoiOpen] = useState(false)
   const [isAiModalOpen, setIsAiModalOpen] = useState(false)
@@ -70,6 +72,13 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' })
       } else {
         setIsAiToolsPage(false)
+      }
+
+      if (path === '/file-converter' || hash === '#file-converter' || search.includes('file-converter')) {
+        setIsFileConverterPage(true)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        setIsFileConverterPage(false)
       }
 
       if (hash === '#speed-audit' || hash === '#audit') {
@@ -259,8 +268,19 @@ export default function App() {
       {/* Main Single Page Header Navbar */}
       <Navbar />
 
-      {/* Clean Single Page Body or Dedicated AI Tools Page */}
-      {isAiToolsPage ? (
+      {/* Clean Single Page Body or Dedicated Tool Pages */}
+      {isFileConverterPage ? (
+        <main id="main-content" className="bg-[#F7F9FC] dark:bg-[#05070D] min-h-screen transition-colors duration-300">
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-gray-500 font-mono">Loading Universal File Converter...</div>}>
+            <FileConverterPage
+              onOpenContact={() => {
+                setIsFileConverterPage(false)
+                window.location.hash = '#contact'
+              }}
+            />
+          </Suspense>
+        </main>
+      ) : isAiToolsPage ? (
         <main id="main-content" className="bg-[#F7F9FC] dark:bg-[#05070D] min-h-screen transition-colors duration-300">
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-gray-500 font-mono">Loading AI Tools Suite...</div>}>
             <AiToolsPage

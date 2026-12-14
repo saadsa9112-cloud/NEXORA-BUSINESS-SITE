@@ -1814,13 +1814,11 @@ END OF REPORT — NEXORA DIGITAL ENTERPRISE OS
                         <td className="py-3.5 px-3 text-right">
                           <div className="flex items-center justify-end gap-2">
                             <a
-                              href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(`Hello, I saw your Google PageSpeed performance audit for ${lead.url} (Score: ${lead.score}/100). We can optimize your site to 99/100 score.`)}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-3 py-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold rounded-xl flex items-center gap-1 shadow-md transition-all"
+                              href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`PageSpeed Optimization for ${lead.url}`)}&body=${encodeURIComponent(`Hello, I saw your Google PageSpeed performance audit for ${lead.url} (Score: ${lead.score}/100). We can optimize your site to 99/100 score.`)}`}
+                              className="px-3 py-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl flex items-center gap-1 shadow-md transition-all"
                             >
                               <Send size={12} />
-                              <span>Contact</span>
+                              <span>Email</span>
                             </a>
                             <button
                               onClick={() => handleDeleteAuditLead(lead.id)}

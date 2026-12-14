@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
 import MagneticButton from '../Motion/MagneticButton'
 import ScrollReveal from '../Motion/ScrollReveal'
@@ -58,13 +58,11 @@ export default function FinalCTA() {
 
             <MagneticButton>
               <a
-                href={`https://wa.me/${CONTACT.whatsapp}?text=${CONTACT.whatsappMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#25D366]/10 dark:bg-[#25D366]/15 border border-[#25D366]/30 text-[#15803d] dark:text-[#4ade80] font-semibold rounded-xl text-base transition-all duration-200 hover:bg-[#25D366]/20"
+                href={`mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}&body=${CONTACT.emailBody}`}
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-[#0B1020] border border-[#E5EAF1] dark:border-white/15 text-[#0B1020] dark:text-white font-semibold rounded-xl text-base transition-all duration-200 hover:border-[#0066FF] hover:text-[#0066FF] dark:hover:text-[#38BDF8]"
               >
-                <MessageCircle size={18} aria-hidden="true" />
-                WhatsApp Us
+                <Mail size={18} aria-hidden="true" />
+                Email Us
               </a>
             </MagneticButton>
           </div>
