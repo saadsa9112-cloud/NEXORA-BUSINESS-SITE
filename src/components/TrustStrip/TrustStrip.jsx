@@ -9,28 +9,32 @@ const TRUST_ITEMS = [
 
 export default function TrustStrip() {
   return (
-    <section aria-label="Trust indicators" className="py-10 border-y border-[#E5EAF1] dark:border-white/10 bg-white dark:bg-[#070913] transition-colors duration-300">
+    <section aria-label="Trust indicators" className="py-8 border-y border-[#E5EAF1] dark:border-white/10 bg-white/90 dark:bg-[#070913]/90 backdrop-blur-sm transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Trust items */}
-        <div className="flex flex-wrap justify-center gap-6 sm:gap-12 mb-5">
-          {TRUST_ITEMS.map((item) => (
-            <div key={item} className="flex items-center gap-2 group">
-              <CheckCircle2
-                size={18}
-                className="text-[#0066FF] dark:text-[#38BDF8] flex-shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-sm font-semibold text-[#0B1020] dark:text-white whitespace-nowrap">
-                {item}
-              </span>
-            </div>
-          ))}
-        </div>
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
+          {/* Trust items */}
+          <div className="flex flex-wrap justify-center lg:justify-start gap-x-8 gap-y-3">
+            {TRUST_ITEMS.map((item) => (
+              <div key={item} className="flex items-center gap-2.5 group">
+                <span className="w-6 h-6 rounded-full bg-blue-50 dark:bg-blue-500/15 flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2
+                    size={14}
+                    className="text-[#0066FF] dark:text-[#38BDF8]"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="text-xs sm:text-sm font-semibold text-[#0B1020] dark:text-white whitespace-nowrap">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
 
-        {/* Tagline */}
-        <p className="text-center text-xs text-[#6B7280] dark:text-slate-400 font-medium tracking-widest uppercase">
-          Trusted by Global Enterprises&nbsp;&nbsp;•&nbsp;&nbsp;High-Growth Startups&nbsp;&nbsp;•&nbsp;&nbsp;Industrial Networks
-        </p>
+          {/* Tagline */}
+          <p className="text-center lg:text-right text-[11px] text-[#6B7280] dark:text-slate-400 font-semibold tracking-widest uppercase">
+            Global Enterprises • High-Growth Startups • Local Brands
+          </p>
+        </div>
       </div>
     </section>
   )

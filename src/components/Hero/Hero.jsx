@@ -245,13 +245,24 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Hero section"
-      className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#F7F9FC]"
+      className="relative min-h-[92vh] lg:min-h-screen flex items-center pt-20 overflow-hidden bg-[#F7F9FC] dark:bg-[#05070D] transition-colors duration-300"
     >
-      {/* Background pattern */}
+      {/* Subtle Architectural Grid + Radial Ambient Glow */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full blur-3xl opacity-40"
-          style={{ background: 'radial-gradient(ellipse at center, rgba(0, 102, 255, 0.08) 0%, transparent 70%)' }}
+          className="absolute inset-0 bg-grid-pattern opacity-80"
+          style={{
+            maskImage: 'radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[680px] h-[480px] rounded-full blur-3xl opacity-50 dark:opacity-35"
+          style={{ background: 'radial-gradient(ellipse at center, rgba(0, 102, 255, 0.12) 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute bottom-1/4 right-1/4 w-[420px] h-[360px] rounded-full blur-3xl opacity-40 dark:opacity-25"
+          style={{ background: 'radial-gradient(ellipse at center, rgba(56, 189, 248, 0.12) 0%, transparent 70%)' }}
         />
       </div>
 
@@ -264,23 +275,25 @@ export default function Hero() {
             animate="visible"
           >
             {/* Eyebrow */}
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-500/20 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/10 text-[#0066FF] dark:text-[#38BDF8] mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
-              <span className="text-xs font-semibold tracking-wider uppercase">
+            <motion.div variants={itemVariants} className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-blue-500/20 dark:border-blue-400/25 bg-white/80 dark:bg-blue-500/10 backdrop-blur-sm text-[#0066FF] dark:text-[#38BDF8] shadow-2xs mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0066FF] dark:bg-[#38BDF8] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0066FF] dark:bg-[#38BDF8]" />
+              </span>
+              <span className="text-[11px] font-bold tracking-widest uppercase">
                 NEXORA DIGITAL • BUILDING DIGITAL SUCCESS
               </span>
             </motion.div>
 
             {/* H1 Headline */}
-            <motion.h1 variants={itemVariants} className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0B1020] dark:text-white leading-[1.15] tracking-tight mb-5 sm:mb-6">
+            <motion.h1 variants={itemVariants} className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#0B1020] dark:text-white leading-[1.1] tracking-[-0.025em] mb-5 sm:mb-6">
               Digital Solutions That <br className="hidden sm:inline" />
               <span className="text-gradient-blue">Move Your Business Forward.</span>
             </motion.h1>
 
             {/* Supporting copy */}
-            <motion.p variants={itemVariants} className="text-[#4B5563] dark:text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 sm:mb-8 max-w-xl">
-              Professional website development, WordPress, Shopify, SEO, graphic design,
-              hosting and maintenance services designed to help your business build trust and grow online.
+            <motion.p variants={itemVariants} className="text-[#4B5563] dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-7 sm:mb-9 max-w-xl">
+              Custom websites, Shopify &amp; WordPress stores, technical SEO, and reliable cloud hosting — engineered with clean code to build trust and convert visitors into customers.
             </motion.p>
 
             {/* CTAs with Magnetic Buttons — full-width touch friendly on mobile */}

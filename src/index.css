@@ -4,6 +4,7 @@
 
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --color-page: #F7F9FC;
   --color-navy: #0B1020;
   --color-secondary: #4B5563;
@@ -46,6 +47,10 @@
     line-height: 1.6;
     overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   /* Full Dark Theme Engine Overrides */
@@ -240,6 +245,20 @@
     transform: translateY(-3px);
     box-shadow: 0 12px 30px -4px rgba(11, 16, 32, 0.08), 0 4px 12px -2px rgba(0, 102, 255, 0.06);
     border-color: rgba(31, 144, 255, 0.3);
+  }
+
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(11, 16, 32, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 16, 32, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  html.dark .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 }
 

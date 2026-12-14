@@ -145,11 +145,11 @@ export default function Pricing({ currency: propCurrency, setCurrency: propSetCu
 
         {/* Global Pricing Disclaimer & Trust Badges */}
         <ScrollReveal variant="fadeIn" delay={0.4} className="text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5EAF1] text-[11px] font-semibold text-[#6B7280] mb-3">
-            <Globe size={13} className="text-[#0066FF]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#0B1020] border border-[#E5EAF1] dark:border-white/10 text-[11px] font-semibold text-[#6B7280] dark:text-slate-300 mb-3 shadow-2xs">
+            <Globe size={13} className="text-[#0066FF] dark:text-[#38BDF8]" />
             <span>Serving Global Clients Across US, UK, UAE &amp; Pakistan</span>
           </div>
-          <p className="text-xs text-[#6B7280] leading-relaxed">
+          <p className="text-xs text-[#6B7280] dark:text-slate-400 leading-relaxed">
             All prices are starting estimates. Final quotation depends on project scope, custom features, integrations and hosting requirements.
           </p>
         </ScrollReveal>

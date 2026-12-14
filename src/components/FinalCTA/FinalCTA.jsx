@@ -14,6 +14,21 @@ export default function FinalCTA() {
 
   return (
     <section aria-labelledby="finalcta-heading" className="py-20 lg:py-28 bg-white dark:bg-[#070913] border-t border-[#E5EAF1] dark:border-white/10 relative overflow-hidden transition-colors duration-300">
+      {/* Subtle Grid & Ambient Glow */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute inset-0 bg-grid-pattern opacity-60"
+          style={{
+            maskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 100%)',
+          }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[320px] rounded-full blur-3xl opacity-45 dark:opacity-25"
+          style={{ background: 'radial-gradient(ellipse at center, rgba(0, 102, 255, 0.12) 0%, transparent 70%)' }}
+        />
+      </div>
+
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <ScrollReveal variant="fadeUp">
           {/* Label */}
@@ -35,7 +50,7 @@ export default function FinalCTA() {
             <MagneticButton onClick={scrollToContact}>
               <button
                 type="button"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold rounded-xl text-base transition-all duration-200 shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold rounded-xl text-base transition-all duration-200 shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 cursor-pointer"
               >
                 Get Your Free Quote →
               </button>
@@ -46,7 +61,7 @@ export default function FinalCTA() {
                 href={`https://wa.me/${CONTACT.whatsapp}?text=${CONTACT.whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#25D366]/10 border border-[#25D366]/30 text-[#16a34a] font-semibold rounded-xl text-base transition-all duration-200 hover:bg-[#25D366]/20"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-[#25D366]/10 dark:bg-[#25D366]/15 border border-[#25D366]/30 text-[#15803d] dark:text-[#4ade80] font-semibold rounded-xl text-base transition-all duration-200 hover:bg-[#25D366]/20"
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 WhatsApp Us

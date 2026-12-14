@@ -125,14 +125,28 @@ export default function Portfolio() {
                     <h3 className="text-[#0B1020] dark:text-white font-bold text-lg mb-2 leading-snug group-hover:text-[#0066FF] dark:group-hover:text-[#38BDF8] transition-colors">{item.title}</h3>
                     <p className="text-[#4B5563] dark:text-slate-300 text-sm leading-relaxed">{item.description}</p>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
+                    <div className="mt-5 pt-3.5 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#0066FF] dark:text-[#38BDF8] flex items-center gap-1.5 group-hover:text-[#0052CC] transition-colors">
-                        <span>Preview Project</span>
+                        <span>Case Study</span>
                         <ExternalLink size={12} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                       </span>
-                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-[#0066FF] dark:text-[#38BDF8] border border-blue-200 dark:border-blue-500/20 group-hover:bg-[#0066FF] group-hover:text-white transition-colors">
-                        Case Study ↗
-                      </span>
+                      <div className="flex items-center gap-2">
+                        {item.liveUrl && (
+                          <a
+                            href={item.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#0066FF] text-white hover:bg-[#0052CC] transition-colors shadow-xs"
+                          >
+                            <span>Live Site</span>
+                            <ExternalLink size={11} aria-hidden="true" />
+                          </a>
+                        )}
+                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-[#0066FF] dark:text-[#38BDF8] border border-blue-200 dark:border-blue-500/20 group-hover:bg-[#0066FF] group-hover:text-white transition-colors">
+                          {item.liveUrl ? 'Details' : 'Preview ↗'}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </TiltCard>
@@ -246,7 +260,18 @@ export default function Portfolio() {
                             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
                           </div>
                           <div className="px-3 py-0.5 rounded-md bg-[#0B1020]/60 text-[10px] text-gray-300 font-mono truncate max-w-[200px] sm:max-w-[320px] border border-gray-700/40">
-                            https://nexoradigital.com/showcase/{previewProject.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+                            {previewProject.liveUrl ? (
+                              <a
+                                href={previewProject.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-[#38BDF8] transition-colors"
+                              >
+                                {previewProject.liveUrl}
+                              </a>
+                            ) : (
+                              `https://nexorabyhms.netlify.app/#work`
+                            )}
                           </div>
                           <div className="w-12 text-right">
                             <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">SSL 256</span>
@@ -295,18 +320,23 @@ export default function Portfolio() {
                     )}
                   </div>
 
+                  {/* Project Overview */}
+                  {previewProject.fullDescription && (
+                    <p className="text-xs sm:text-sm text-[#4B5563] dark:text-slate-300 leading-relaxed">
+                      {previewProject.fullDescription}
+                    </p>
+                  )}
+
                   {/* Highlights Grid */}
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B1020] dark:text-white mb-2 sm:mb-3">Project Deliverables &amp; Architecture</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-                      {[
+                      {(previewProject.deliverables || [
                         'Custom Modern UI/UX Design System',
                         '100% Fully Responsive Across Mobile & Desktop',
                         'Optimized Core Web Vitals & Speed Audit',
                         'SEO-Ready Semantic HTML5 & Meta Tags',
-                        'Secure Form Submission & Anti-Spam Setup',
-                        '30-Day Post-Launch Support Included',
-                      ].map((item, i) => (
+                      ]).map((item, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs text-[#4B5563] dark:text-slate-300 bg-[#F8FAFC] dark:bg-black/30 p-2.5 sm:p-3 rounded-xl border border-[#E5EAF1] dark:border-white/10">
                           <Check size={13} className="text-[#0066FF] dark:text-[#38BDF8] flex-shrink-0" />
                           <span>{item}</span>
@@ -318,7 +348,7 @@ export default function Portfolio() {
                   {/* Tech stack */}
                   <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                     <span className="text-xs font-bold text-[#0B1020] dark:text-white mr-1">Built With:</span>
-                    {['React 19', 'Tailwind CSS', 'Framer Motion', 'SEO Ready', 'Vite'].map((tag) => (
+                    {(previewProject.tags || ['React 19', 'Tailwind CSS', 'SEO Ready', 'Vite']).map((tag) => (
                       <span key={tag} className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg bg-blue-50 dark:bg-blue-500/10 text-[#0066FF] dark:text-[#38BDF8] text-[11px] sm:text-xs font-semibold">
                         {tag}
                       </span>
@@ -332,16 +362,29 @@ export default function Portfolio() {
                     <ShieldCheck size={16} className="text-[#0066FF] dark:text-[#38BDF8]" />
                     <span>NEXORA DIGITAL Verified Project</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPreviewProject(null)
-                      scrollToContact()
-                    }}
-                    className="w-full sm:w-auto px-6 py-3 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl shadow-md shadow-blue-500/20 transition-all cursor-pointer text-center"
-                  >
-                    Build A Site Like This →
-                  </button>
+                  <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto">
+                    {previewProject.liveUrl && (
+                      <a
+                        href={previewProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 bg-white dark:bg-[#0B1020] border border-[#E5EAF1] dark:border-white/15 hover:border-[#0066FF] text-[#0B1020] dark:text-white text-xs font-bold rounded-xl transition-all text-center"
+                      >
+                        <span>Visit Live Site</span>
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPreviewProject(null)
+                        scrollToContact()
+                      }}
+                      className="w-full sm:w-auto px-6 py-3 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-bold rounded-xl shadow-md shadow-blue-500/20 transition-all cursor-pointer text-center"
+                    >
+                      Build A Site Like This →
+                    </button>
+                  </div>
                 </div>
               </motion.div>
             </motion.div>

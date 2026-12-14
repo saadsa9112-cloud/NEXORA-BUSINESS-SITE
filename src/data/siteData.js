@@ -86,6 +86,7 @@ export const PORTFOLIO_ITEMS = [
     description: 'Interactive 3D vehicle showcase featuring real-time camera sequence, aerodynamic ingress telemetry, and 360° cockpit customization.',
     fullDescription: 'An immersive 3D automotive web application engineered with Three.js and WebGL. Features choreographed scroll-triggered camera motion, aerodynamic carbon monofuselage architecture, real-time lighting shaders, and an interactive 360° vehicle customizer.',
     image: automobileImg,
+    liveUrl: '', // Add your live project URL here
     tag: '3D Interactive',
     type: 'automobile',
     tags: ['WebGL', 'Three.js', 'React 19', '3D Interactive', 'Tailwind CSS'],
@@ -105,6 +106,7 @@ export const PORTFOLIO_ITEMS = [
     description: 'Modern academic platform for technology training, industry-integrated learning paths, degree programs, and research hubs.',
     fullDescription: 'A high-performance educational portal for NED Academy connecting industry coding labs with actual enterprise projects. Features course catalogs, academic guides, admissions portals, and responsive student UI.',
     image: nedAcademyImg,
+    liveUrl: '', // Add your live project URL here
     tag: 'Academic Portal',
     type: 'education',
     tags: ['React 19', 'Tailwind CSS', 'Academic CMS', 'SEO Ready', 'Vite'],
@@ -124,6 +126,7 @@ export const PORTFOLIO_ITEMS = [
     description: 'Full-scale administrative web portal for managing student enrollments, faculty allocations, department analytics, notices, and academic accounts.',
     fullDescription: 'Enterprise university management dashboard built for administrative control. Features real-time department enrollment analytics, faculty allocation charts, student roll number tracking, automated notices, and role-based security permissions.',
     image: universitySystemImg,
+    liveUrl: '', // Add your live project URL here
     tag: 'Enterprise System',
     type: 'management',
     tags: ['ASP.NET Core', 'React 19', 'Chart.js', 'SQL Server', 'Dashboard'],
@@ -143,6 +146,7 @@ export const PORTFOLIO_ITEMS = [
     description: 'Interactive developer portfolio & terminal HUD featuring live code telemetry, project showcases, recruiter mode, and CV downloads.',
     fullDescription: 'High-tech software engineer hub architected with terminal HUD telemetry, C# / ASP.NET Core & MERN stack showcases, interactive code inspector windows, recruiter audio mode, and direct CV downloads.',
     image: developerPortfolioImg,
+    liveUrl: '', // Add your live project URL here
     tag: 'Developer Hub',
     type: 'portfolio',
     tags: ['React 19', 'ASP.NET Core', 'C#', 'SQL Server', 'Terminal UI'],
@@ -162,6 +166,7 @@ export const PORTFOLIO_ITEMS = [
     description: 'Hospitality website featuring visual dining menu, online reservation inquiries, and interactive brand story.',
     fullDescription: 'Modern culinary brand website designed to showcase luxury dining menus, online reservation forms, chef specialties, and mobile-friendly brand presentation.',
     image: restaurantImg,
+    liveUrl: '', // Add your live project URL here
     tag: 'Featured Project',
     type: 'restaurant',
     tags: ['React 19', 'Tailwind CSS', 'Hospitality', 'Responsive UI'],
@@ -180,6 +185,7 @@ export const PORTFOLIO_ITEMS = [
     description: 'Analytics dashboard UI design with key performance indicators, real-time data charts, and administrative management controls.',
     fullDescription: 'Executive SaaS analytics dashboard featuring real-time KPI metrics, revenue charts, user distribution widgets, and administrative controls.',
     image: dashboardImg,
+    liveUrl: '', // Add your live project URL here
     tag: 'Featured Project',
     type: 'dashboard',
     tags: ['React 19', 'Chart.js', 'Tailwind CSS', 'SaaS Analytics'],
