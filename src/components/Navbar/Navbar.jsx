@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Menu, X, ArrowRight, Sun, Moon } from 'lucide-react'
 import { NAV_LINKS, CONTACT } from '../../data/siteData'
 import NexoraBrand from '../NexoraBrand/NexoraBrand'
-import { getInitialTheme, applyTheme, toggleTheme } from '../../utils/theme'
+import { getInitialTheme, toggleTheme } from '../../utils/theme'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -10,12 +10,9 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home')
   const [theme, setTheme] = useState(getInitialTheme)
 
-  useEffect(() => {
-    applyTheme(theme)
-  }, [theme])
-
   const handleToggleTheme = () => {
-    setTheme((prev) => toggleTheme(prev))
+    const next = toggleTheme(theme)
+    setTheme(next)
   }
 
   useEffect(() => {
