@@ -29,14 +29,14 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* GPU Layout Isolation for 60fps Mobile Scrolling (Zero Full-DOM Re-layouts) */
+  /* GPU Layout Isolation & Offscreen Paint Skipping for 60fps Theme Switching */
   section {
     contain: layout style;
   }
 
-  /* Content visibility for image/media offscreen assets */
-  img, svg {
+  main > section:not(#home) {
     content-visibility: auto;
+    contain-intrinsic-size: auto 650px;
   }
 
   /* Default Light Theme */
@@ -46,26 +46,7 @@
     color: #0B1020;
     line-height: 1.6;
     overflow-x: hidden;
-  }
-
-  /* Synchronized 60fps Theme Transition (Color-only, zero box-shadow/layout repaint lag) */
-  html.theme-transitioning,
-  html.theme-transitioning *,
-  html.theme-transitioning *::before,
-  html.theme-transitioning *::after {
-    transition-property: background-color, border-color, color, fill, stroke !important;
-    transition-duration: 380ms !important;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
-    transition-delay: 0ms !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.theme-transitioning,
-    html.theme-transitioning *,
-    html.theme-transitioning *::before,
-    html.theme-transitioning *::after {
-      transition-duration: 0ms !important;
-    }
+    transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   h1, h2, h3, h4 {
