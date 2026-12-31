@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar/Navbar'
+import IntroLoader from './components/IntroLoader/IntroLoader'
 import Hero from './components/Hero/Hero'
 import TrustStrip from './components/TrustStrip/TrustStrip'
 import Services from './components/Services/Services'
@@ -256,6 +257,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F7F9FC] dark:bg-[#05070D] text-[#0B1020] dark:text-[#F8FAFC] overflow-x-hidden transition-colors duration-300">
+      {/* Cinematic NEXORA DIGITAL Intro Preloader */}
+      <IntroLoader />
 
       {/* Skip to main content — accessibility */}
       <a
