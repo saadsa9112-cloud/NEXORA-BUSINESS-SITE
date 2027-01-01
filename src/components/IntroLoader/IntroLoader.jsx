@@ -5,9 +5,10 @@ import nexoraIconHd from '../../assets/nexora-icon-hd.png'
 const SESSION_KEY = 'nexora_intro_played'
 
 const TAGLINE_STATEMENTS = [
-  'We Create Digital Experiences.',
-  'Turning Ideas Into Digital Reality.',
-  'Built To Make You Stand Out.',
+  'WE CREATE DIGITAL EXPERIENCES.',
+  'TURNING IDEAS INTO REALITY.',
+  'INNOVATION BEYOND LIMITS.',
+  'YOUR VISION. OUR DIGITAL CRAFT.',
 ]
 
 const NEXORA_CHARS = ['N', 'E', 'X', 'O', 'R', 'A']
@@ -17,7 +18,7 @@ const EASE_CINEMATIC = [0.16, 1, 0.3, 1]
 const EASE_FOLD_OUT = [0.7, 0, 0.84, 0]
 const EASE_CURTAIN = [0.76, 0, 0.24, 1]
 
-/* ── 3D Word-by-Word Unfolding & Reverse-Folding Line ───────────────────── */
+/* ── 3D Word-by-Word Unfolding & Reverse-Folding Statement ──────────────── */
 function FoldingStatement({ text, shouldReduceMotion, className = '' }) {
   const words = text.split(' ')
 
@@ -39,7 +40,7 @@ function FoldingStatement({ text, shouldReduceMotion, className = '' }) {
               hidden: shouldReduceMotion
                 ? { opacity: 0 }
                 : {
-                    y: '115%',
+                    y: '118%',
                     rotateX: 86,
                     opacity: 0,
                     transformOrigin: '50% 100%',
@@ -51,20 +52,20 @@ function FoldingStatement({ text, shouldReduceMotion, className = '' }) {
                 transformOrigin: '50% 100%',
                 transition: {
                   duration: shouldReduceMotion ? 0.2 : 0.62,
-                  delay: shouldReduceMotion ? 0 : idx * 0.05,
+                  delay: shouldReduceMotion ? 0 : idx * 0.048,
                   ease: EASE_CINEMATIC,
                 },
               },
               exit: shouldReduceMotion
                 ? { opacity: 0, transition: { duration: 0.15 } }
                 : {
-                    y: '-110%',
+                    y: '-112%',
                     rotateX: -82,
                     opacity: 0,
                     transformOrigin: '50% 0%',
                     transition: {
-                      duration: 0.42,
-                      delay: idx * 0.028,
+                      duration: 0.4,
+                      delay: idx * 0.026,
                       ease: EASE_FOLD_OUT,
                     },
                   },
@@ -77,100 +78,6 @@ function FoldingStatement({ text, shouldReduceMotion, className = '' }) {
         </span>
       ))}
     </motion.div>
-  )
-}
-
-/* ── 3D Letter-by-Letter Brand Title (NEXORA DIGITAL) ────────────────────── */
-function BrandWordmark3D({
-  shouldReduceMotion,
-  sweepKey,
-  sizeClass = 'text-3xl sm:text-5xl md:text-6xl',
-}) {
-  return (
-    <div className="relative inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-5 overflow-hidden py-2 px-3">
-      {/* NEXORA */}
-      <div className="flex items-center">
-        {NEXORA_CHARS.map((char, i) => (
-          <span
-            key={`n-${i}`}
-            className="inline-block overflow-hidden py-1"
-            style={{ perspective: '1200px' }}
-          >
-            <motion.span
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { y: '115%', rotateX: 88, opacity: 0 }
-              }
-              animate={{ y: '0%', rotateX: 0, opacity: 1 }}
-              transition={{
-                duration: shouldReduceMotion ? 0.25 : 0.72,
-                delay: shouldReduceMotion ? 0 : i * 0.042,
-                ease: EASE_CINEMATIC,
-              }}
-              style={{
-                transformOrigin: '50% 100%',
-                transformStyle: 'preserve-3d',
-                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-              }}
-              className={`inline-block font-black tracking-[0.1em] uppercase text-[#0B1020] dark:text-white leading-none will-change-transform ${sizeClass}`}
-            >
-              {char}
-            </motion.span>
-          </span>
-        ))}
-      </div>
-
-      {/* DIGITAL */}
-      <div className="flex items-center">
-        {DIGITAL_CHARS.map((char, i) => (
-          <span
-            key={`d-${i}`}
-            className="inline-block overflow-hidden py-1"
-            style={{ perspective: '1200px' }}
-          >
-            <motion.span
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { y: '115%', rotateX: 88, opacity: 0 }
-              }
-              animate={{ y: '0%', rotateX: 0, opacity: 1 }}
-              transition={{
-                duration: shouldReduceMotion ? 0.25 : 0.72,
-                delay: shouldReduceMotion ? 0 : 0.22 + i * 0.038,
-                ease: EASE_CINEMATIC,
-              }}
-              style={{
-                transformOrigin: '50% 100%',
-                transformStyle: 'preserve-3d',
-                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-              }}
-              className={`inline-block font-black tracking-[0.1em] uppercase text-[#0066FF] dark:text-[#38BDF8] leading-none will-change-transform ${sizeClass}`}
-            >
-              {char}
-            </motion.span>
-          </span>
-        ))}
-      </div>
-
-      {/* Cinematic Electric-Blue Light Sweep */}
-      {!shouldReduceMotion && (
-        <motion.span
-          key={sweepKey}
-          aria-hidden="true"
-          initial={{ x: '-130%', opacity: 0 }}
-          animate={{ x: '140%', opacity: [0, 0.9, 0] }}
-          transition={{ duration: 1.05, delay: 0.62, ease: [0.4, 0, 0.2, 1] }}
-          className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-22deg] will-change-transform"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.5) 50%, transparent 100%)',
-            mixBlendMode: 'screen',
-          }}
-        />
-      )}
-    </div>
   )
 }
 
@@ -187,16 +94,17 @@ export default function IntroLoader({ onComplete }) {
     }
   })
 
-  // Scenes: 'opening' -> 'brand' -> 'taglines' -> 'finale'
-  const [scene, setScene] = useState('opening')
+  // Phases: 'logo-center' -> 'brand-reveal' -> 'taglines' -> 'finale'
+  const [phase, setPhase] = useState('logo-center')
   const [taglineIdx, setTaglineIdx] = useState(0)
+  const [sweepTrigger, setSweepTrigger] = useState(0)
   const [exiting, setExiting] = useState(false)
 
   const finishIntro = useCallback(() => {
     try {
       sessionStorage.setItem(SESSION_KEY, '1')
     } catch {
-      // Ignore storage errors in restricted contexts
+      // Ignore storage errors
     }
     setExiting(true)
     const exitMs = shouldReduceMotion ? 250 : 750
@@ -206,43 +114,81 @@ export default function IntroLoader({ onComplete }) {
     }, exitMs)
   }, [shouldReduceMotion, onComplete])
 
-  // Lock body scroll only while splash is active
+  // Strictly lock scroll on both <html> and <body> (mouse wheel, touch, keys) while intro is active
   useEffect(() => {
-    if (!visible) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prevOverflow
-    }
-  }, [visible])
+    if (!visible || exiting) return
 
-  // Master 4-Scene Choreography Timeline
+    const html = document.documentElement
+    const body = document.body
+    const prevHtmlOverflow = html.style.overflow
+    const prevBodyOverflow = body.style.overflow
+    const prevHtmlOverscroll = html.style.overscrollBehavior
+    const prevBodyOverscroll = body.style.overscrollBehavior
+
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    html.style.overscrollBehavior = 'none'
+    body.style.overscrollBehavior = 'none'
+
+    const preventScroll = (e) => {
+      e.preventDefault()
+    }
+    const preventScrollKeys = (e) => {
+      const keys = ['Space', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowUp', 'ArrowDown']
+      if (keys.includes(e.code)) {
+        e.preventDefault()
+      }
+    }
+
+    window.addEventListener('wheel', preventScroll, { passive: false })
+    window.addEventListener('touchmove', preventScroll, { passive: false })
+    window.addEventListener('keydown', preventScrollKeys)
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow
+      body.style.overflow = prevBodyOverflow
+      html.style.overscrollBehavior = prevHtmlOverscroll
+      body.style.overscrollBehavior = prevBodyOverscroll
+      window.removeEventListener('wheel', preventScroll)
+      window.removeEventListener('touchmove', preventScroll)
+      window.removeEventListener('keydown', preventScrollKeys)
+    }
+  }, [visible, exiting])
+
+  // Master Choreography Timeline
   useEffect(() => {
     if (!visible) return
 
     if (shouldReduceMotion) {
-      setScene('finale')
+      setPhase('finale')
       const t = setTimeout(finishIntro, 1100)
       return () => clearTimeout(t)
     }
 
     const timers = [
-      // Scene 2: NEXORA DIGITAL 3D Reveal
-      setTimeout(() => setScene('brand'), 520),
-
-      // Scene 3: Powerful Tagline Sequence (3 statements)
+      // 1. Logo settles in center, then physically travels upward & reveals NEXORA DIGITAL
       setTimeout(() => {
-        setScene('taglines')
+        setPhase('brand-reveal')
+        setSweepTrigger(1)
+      }, 1050),
+
+      // 2. Tagline sequence (4 statements unfolding & reverse-folding)
+      setTimeout(() => {
+        setPhase('taglines')
         setTaglineIdx(0)
-      }, 2250),
-      setTimeout(() => setTaglineIdx(1), 3350),
-      setTimeout(() => setTaglineIdx(2), 4450),
+      }, 2400),
+      setTimeout(() => setTaglineIdx(1), 3550),
+      setTimeout(() => setTaglineIdx(2), 4700),
+      setTimeout(() => setTaglineIdx(3), 5850),
 
-      // Scene 4: Grand Brand Finale
-      setTimeout(() => setScene('finale'), 5600),
+      // 3. Grand Brand Finale + final light sweep
+      setTimeout(() => {
+        setPhase('finale')
+        setSweepTrigger(2)
+      }, 7050),
 
-      // Seamless transition into homepage
-      setTimeout(finishIntro, 7350),
+      // 4. Seamless curtain exit into homepage
+      setTimeout(finishIntro, 8850),
     ]
 
     return () => timers.forEach(clearTimeout)
@@ -250,11 +196,13 @@ export default function IntroLoader({ onComplete }) {
 
   if (!visible) return null
 
+  const isLogoSettled = phase !== 'logo-center'
+
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="nexora-cinematic-unfold"
+          key="nexora-cinematic-intro"
           role="presentation"
           aria-hidden="true"
           initial={{ opacity: 1 }}
@@ -263,153 +211,237 @@ export default function IntroLoader({ onComplete }) {
             duration: shouldReduceMotion ? 0.25 : 0.75,
             ease: EASE_CURTAIN,
           }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#F7F9FC] dark:bg-[#05070D] select-none will-change-transform"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden overscroll-none touch-none bg-[#F7F9FC] dark:bg-[#05070D] select-none will-change-transform"
         >
-          {/* Layered Architectural Grid */}
+          {/* Architectural Grid Background */}
           <div
             className="absolute inset-0 bg-grid-pattern opacity-65 pointer-events-none"
             style={{
-              maskImage: 'radial-gradient(ellipse 70% 55% at 50% 50%, black 20%, transparent 100%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 70% 55% at 50% 50%, black 20%, transparent 100%)',
+              maskImage: 'radial-gradient(ellipse 72% 58% at 50% 50%, black 20%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 72% 58% at 50% 50%, black 20%, transparent 100%)',
             }}
           />
 
-          {/* Layered Atmospheric Depth Lighting */}
+          {/* Layered Atmospheric Electric-Blue Lighting */}
           <motion.div
-            initial={{ scale: 0.7, opacity: 0 }}
+            initial={{ scale: 0.65, opacity: 0 }}
             animate={{
-              scale: scene === 'finale' ? 1.15 : 1,
-              opacity: scene === 'finale' ? 0.85 : 0.55,
+              scale: phase === 'finale' ? 1.2 : isLogoSettled ? 1.02 : 0.9,
+              opacity: phase === 'finale' ? 0.9 : 0.6,
             }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
-            className="absolute w-[340px] h-[240px] sm:w-[680px] sm:h-[380px] rounded-full blur-3xl pointer-events-none"
+            transition={{ duration: 1.1, ease: 'easeOut' }}
+            className="absolute w-[340px] h-[260px] sm:w-[700px] sm:h-[400px] rounded-full blur-3xl pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(0, 102, 255, 0.16) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 75%)',
+                'radial-gradient(ellipse at center, rgba(0, 102, 255, 0.16) 0%, rgba(56, 189, 248, 0.08) 48%, transparent 76%)',
             }}
           />
 
-          {/* Scene 1: Traveling Electric-Blue Light Beam */}
+          {/* Subtle Traveling Electric-Blue Horizon Beam */}
           {!shouldReduceMotion && (
             <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px overflow-hidden pointer-events-none">
               <motion.div
                 initial={{ x: '-100%', opacity: 0 }}
-                animate={{ x: '100%', opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 0.95, ease: [0.4, 0, 0.2, 1] }}
-                className="w-2/3 h-full bg-gradient-to-r from-transparent via-[#0066FF] dark:via-[#38BDF8] to-transparent shadow-[0_0_24px_rgba(0,102,255,0.65)]"
+                animate={{ x: '100%', opacity: [0, 0.9, 0.9, 0] }}
+                transition={{ duration: 1.1, ease: [0.4, 0, 0.2, 1] }}
+                className="w-2/3 h-full bg-gradient-to-r from-transparent via-[#0066FF] dark:via-[#38BDF8] to-transparent"
               />
             </div>
           )}
 
-          {/* Center Cinematic Stage */}
-          <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 flex flex-col items-center justify-center text-center min-h-[260px]">
-            <AnimatePresence mode="wait">
-              {/* SCENE 1 & 2: Atmospheric Opening -> NEXORA DIGITAL 3D Reveal */}
-              {(scene === 'opening' || scene === 'brand') && (
+          {/* Main Composition Stage */}
+          <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 flex flex-col items-center justify-center text-center">
+            {/* 1. PERSISTENT LOGO: Opens centered in 3D, then physically travels upward */}
+            <motion.div
+              animate={
+                shouldReduceMotion
+                  ? { y: 0, scale: 1 }
+                  : isLogoSettled
+                  ? { y: -10, scale: 0.86 }
+                  : { y: 42, scale: 1.08 }
+              }
+              transition={{ duration: 0.85, ease: EASE_CINEMATIC }}
+              className="relative flex items-center justify-center will-change-transform"
+              style={{ perspective: '1200px' }}
+            >
+              {/* Subtle Orbital Light Ring */}
+              {!shouldReduceMotion && (
                 <motion.div
-                  key="scene-brand"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : {
-                          opacity: 0,
-                          y: -24,
-                          rotateX: -25,
-                          transition: { duration: 0.45, ease: EASE_FOLD_OUT },
-                        }
-                  }
-                  style={{ perspective: '1200px' }}
-                  className="flex flex-col items-center"
-                >
-                  {/* Minimalist Glass Emblem */}
-                  <div className="overflow-hidden py-1 mb-5" style={{ perspective: '1000px' }}>
-                    <motion.div
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { y: 40, rotateX: 75, opacity: 0, scale: 0.85 }
-                      }
-                      animate={{ y: 0, rotateX: 0, opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.75, ease: EASE_CINEMATIC }}
-                      style={{ transformOrigin: '50% 100%' }}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/90 dark:bg-[#0B1020]/90 backdrop-blur-md border border-[#E5EAF1] dark:border-white/15 shadow-xl shadow-blue-500/15 flex items-center justify-center p-3"
-                    >
-                      <img
-                        src={nexoraIconHd}
-                        alt="NEXORA DIGITAL"
-                        className="w-full h-full object-contain"
-                        loading="eager"
-                        decoding="sync"
-                      />
-                    </motion.div>
-                  </div>
-
-                  {scene === 'brand' && (
-                    <>
-                      <BrandWordmark3D
-                        shouldReduceMotion={shouldReduceMotion}
-                        sweepKey="scene2-sweep"
-                      />
-                      <motion.div
-                        initial={{ scaleX: 0, opacity: 0 }}
-                        animate={{ scaleX: 1, opacity: 1 }}
-                        transition={{ duration: 0.65, delay: 0.35, ease: EASE_CINEMATIC }}
-                        className="w-36 sm:w-56 h-px bg-gradient-to-r from-transparent via-[#0066FF]/70 dark:via-[#38BDF8]/70 to-transparent mt-4"
-                      />
-                    </>
-                  )}
-                </motion.div>
+                  initial={{ scale: 0.6, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1, rotate: 360 }}
+                  transition={{
+                    scale: { duration: 0.9, ease: EASE_CINEMATIC },
+                    opacity: { duration: 0.7 },
+                    rotate: { duration: 18, repeat: Infinity, ease: 'linear' },
+                  }}
+                  className="absolute -inset-3 rounded-3xl border border-[#0066FF]/20 dark:border-[#38BDF8]/25 pointer-events-none"
+                />
               )}
 
-              {/* SCENE 3: Powerful Tagline Sequence */}
-              {scene === 'taglines' && (
-                <motion.div
-                  key="scene-taglines"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, transition: { duration: 0.25 } }}
-                  className="w-full flex flex-col items-center justify-center"
-                >
-                  <div className="mb-4 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.35em] text-[#0066FF] dark:text-[#38BDF8]">
-                    NEXORA DIGITAL
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { y: 45, rotateX: 72, rotateY: -16, scale: 0.75, opacity: 0 }
+                }
+                animate={{ y: 0, rotateX: 0, rotateY: 0, scale: 1, opacity: 1 }}
+                transition={{ duration: 0.85, ease: EASE_CINEMATIC }}
+                style={{
+                  transformOrigin: '50% 100%',
+                  transformStyle: 'preserve-3d',
+                }}
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 dark:bg-[#0B1020]/95 backdrop-blur-md border border-[#E5EAF1] dark:border-white/15 shadow-2xl shadow-blue-500/20 flex items-center justify-center p-3.5"
+              >
+                <img
+                  src={nexoraIconHd}
+                  alt="NEXORA DIGITAL"
+                  className="w-full h-full object-contain"
+                  loading="eager"
+                  decoding="sync"
+                />
+              </motion.div>
+            </motion.div>
+
+            {/* 2. BRAND NAME: NEXORA DIGITAL (Unfolds beneath the logo once it moves up) */}
+            <motion.div
+              initial={false}
+              animate={
+                isLogoSettled
+                  ? { opacity: 1, y: 0, height: 'auto' }
+                  : { opacity: 0, y: 18, height: 0 }
+              }
+              transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+              className="relative overflow-hidden flex flex-col items-center mt-2"
+            >
+              {isLogoSettled && (
+                <div className="relative inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 py-1.5 px-3 overflow-hidden">
+                  {/* NEXORA */}
+                  <div className="flex items-center">
+                    {NEXORA_CHARS.map((char, i) => (
+                      <span
+                        key={`n-${i}`}
+                        className="inline-block overflow-hidden py-0.5"
+                        style={{ perspective: '1200px' }}
+                      >
+                        <motion.span
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { y: '115%', rotateX: 88, opacity: 0 }
+                          }
+                          animate={{ y: '0%', rotateX: 0, opacity: 1 }}
+                          transition={{
+                            duration: shouldReduceMotion ? 0.25 : 0.7,
+                            delay: shouldReduceMotion ? 0 : i * 0.04,
+                            ease: EASE_CINEMATIC,
+                          }}
+                          style={{
+                            transformOrigin: '50% 100%',
+                            transformStyle: 'preserve-3d',
+                            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                          }}
+                          className="inline-block text-3xl sm:text-5xl md:text-[3.25rem] font-black tracking-[0.08em] uppercase text-[#0B1020] dark:text-white leading-none will-change-transform"
+                        >
+                          {char}
+                        </motion.span>
+                      </span>
+                    ))}
                   </div>
-                  <div className="relative w-full min-h-[72px] sm:min-h-[84px] flex items-center justify-center">
+
+                  {/* DIGITAL */}
+                  <div className="flex items-center">
+                    {DIGITAL_CHARS.map((char, i) => (
+                      <span
+                        key={`d-${i}`}
+                        className="inline-block overflow-hidden py-0.5"
+                        style={{ perspective: '1200px' }}
+                      >
+                        <motion.span
+                          initial={
+                            shouldReduceMotion
+                              ? { opacity: 0 }
+                              : { y: '115%', rotateX: 88, opacity: 0 }
+                          }
+                          animate={{ y: '0%', rotateX: 0, opacity: 1 }}
+                          transition={{
+                            duration: shouldReduceMotion ? 0.25 : 0.7,
+                            delay: shouldReduceMotion ? 0 : 0.2 + i * 0.036,
+                            ease: EASE_CINEMATIC,
+                          }}
+                          style={{
+                            transformOrigin: '50% 100%',
+                            transformStyle: 'preserve-3d',
+                            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                          }}
+                          className="inline-block text-3xl sm:text-5xl md:text-[3.25rem] font-black tracking-[0.08em] uppercase text-[#0066FF] dark:text-[#38BDF8] leading-none will-change-transform"
+                        >
+                          {char}
+                        </motion.span>
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Electric-Blue Light Sweep */}
+                  {!shouldReduceMotion && sweepTrigger > 0 && (
+                    <motion.span
+                      key={`sweep-${sweepTrigger}`}
+                      aria-hidden="true"
+                      initial={{ x: '-130%', opacity: 0 }}
+                      animate={{ x: '140%', opacity: [0, 0.9, 0] }}
+                      transition={{
+                        duration: 1.05,
+                        delay: sweepTrigger === 1 ? 0.55 : 0.15,
+                        ease: [0.4, 0, 0.2, 1],
+                      }}
+                      className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-22deg] will-change-transform"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.5) 50%, transparent 100%)',
+                        mixBlendMode: 'screen',
+                      }}
+                    />
+                  )}
+                </div>
+              )}
+
+              {/* Luminous Accent Divider */}
+              <motion.div
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={isLogoSettled ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+                transition={{ duration: 0.75, delay: 0.35, ease: EASE_CINEMATIC }}
+                className="w-44 sm:w-72 h-px bg-gradient-to-r from-transparent via-[#0066FF]/75 dark:via-[#38BDF8]/75 to-transparent my-4 sm:my-5"
+              />
+            </motion.div>
+
+            {/* 3 & 4. TAGLINE SEQUENCE -> GRAND BRAND FINALE */}
+            <div className="relative w-full min-h-[96px] sm:min-h-[112px] flex flex-col items-center justify-center">
+              <AnimatePresence mode="wait">
+                {phase === 'taglines' && (
+                  <motion.div
+                    key="scene-taglines"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                    className="w-full flex items-center justify-center"
+                  >
                     <AnimatePresence mode="wait">
                       <FoldingStatement
                         key={taglineIdx}
                         text={TAGLINE_STATEMENTS[taglineIdx]}
                         shouldReduceMotion={shouldReduceMotion}
-                        className="text-2xl sm:text-4xl md:text-[2.65rem] font-extrabold tracking-tight text-[#0B1020] dark:text-white leading-[1.2]"
+                        className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-[0.06em] uppercase text-[#0B1020] dark:text-white leading-[1.25]"
                       />
                     </AnimatePresence>
-                  </div>
-                </motion.div>
-              )}
+                  </motion.div>
+                )}
 
-              {/* SCENE 4: Grand Brand Finale */}
-              {scene === 'finale' && (
-                <motion.div
-                  key="scene-finale"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex flex-col items-center text-center"
-                >
-                  <BrandWordmark3D
-                    shouldReduceMotion={shouldReduceMotion}
-                    sweepKey="scene4-sweep"
-                    sizeClass="text-3xl sm:text-5xl md:text-6xl"
-                  />
-
+                {phase === 'finale' && (
                   <motion.div
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    animate={{ scaleX: 1, opacity: 1 }}
-                    transition={{ duration: 0.7, delay: 0.25, ease: EASE_CINEMATIC }}
-                    className="w-44 sm:w-72 h-px bg-gradient-to-r from-transparent via-[#0066FF] dark:via-[#38BDF8] to-transparent my-5"
-                  />
-
-                  <div className="flex flex-col items-center gap-2">
+                    key="scene-finale"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="flex flex-col items-center gap-2 text-center"
+                  >
                     <div className="overflow-hidden py-1" style={{ perspective: '1100px' }}>
                       <motion.p
                         initial={
@@ -420,7 +452,7 @@ export default function IntroLoader({ onComplete }) {
                         animate={{ y: '0%', rotateX: 0, opacity: 1 }}
                         transition={{
                           duration: shouldReduceMotion ? 0.25 : 0.65,
-                          delay: 0.35,
+                          delay: 0.1,
                           ease: EASE_CINEMATIC,
                         }}
                         style={{ transformOrigin: '50% 100%', transformStyle: 'preserve-3d' }}
@@ -440,7 +472,7 @@ export default function IntroLoader({ onComplete }) {
                         animate={{ y: '0%', rotateX: 0, opacity: 1 }}
                         transition={{
                           duration: shouldReduceMotion ? 0.25 : 0.72,
-                          delay: 0.55,
+                          delay: 0.3,
                           ease: EASE_CINEMATIC,
                         }}
                         style={{ transformOrigin: '50% 100%', transformStyle: 'preserve-3d' }}
@@ -449,10 +481,10 @@ export default function IntroLoader({ onComplete }) {
                         WE BUILD DIGITAL FUTURES.
                       </motion.p>
                     </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
 
           {/* Minimal Bottom Controls */}
