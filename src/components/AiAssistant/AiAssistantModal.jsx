@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Bot, X, Mail, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
+import { openEmailCompose } from '../../utils/emailAction'
 
 export default function AiAssistantModal({ isOpen: controlledIsOpen, onClose: controlledOnClose }) {
   const [internalOpen, setInternalOpen] = useState(false)
@@ -29,15 +30,14 @@ export default function AiAssistantModal({ isOpen: controlledIsOpen, onClose: co
   }
 
   const handleLaunchEmail = () => {
-    const subject = encodeURIComponent(`Project Recommendation: ${selectedService || 'Custom Project'} — NEXORA DIGITAL`)
-    const body = encodeURIComponent(
+    const subject = `Project Recommendation: ${selectedService || 'Custom Project'} — NEXORA DIGITAL`
+    const body =
       `Hello NEXORA DIGITAL! I used your AI Consultation Assistant on your website.\n\n` +
       `• Service Required: ${selectedService || 'Not specified'}\n` +
       `• Budget Range: ${selectedBudget || 'Not specified'}\n` +
       `• Timeline: ${timeline || 'Flexible'}\n\n` +
       `I'd like to discuss my project with your team.`
-    )
-    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
+    openEmailCompose({ subject, body })
     handleClose()
   }
 

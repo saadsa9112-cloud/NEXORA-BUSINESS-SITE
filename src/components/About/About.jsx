@@ -1,6 +1,7 @@
 import { ShieldCheck, UserCheck, Phone, Mail, ArrowRight, CheckCircle2, MessageSquare } from 'lucide-react'
 import ScrollReveal from '../Motion/ScrollReveal'
 import { CONTACT } from '../../data/siteData'
+import { openEmailCompose, getGmailComposeUrl } from '../../utils/emailAction'
 
 const WORKFLOW_STEPS = [
   { step: '01', title: 'Discussion & Scope', desc: 'We understand your goals, target audience, and project requirements.' },
@@ -56,14 +57,26 @@ export default function About() {
               {/* Direct Founder Contact (Email Only) */}
               <div className="flex items-center gap-2.5 flex-wrap">
                 <a
-                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Project Discussion — NEXORA DIGITAL')}`}
+                  href={getGmailComposeUrl({ subject: 'Project Discussion — NEXORA DIGITAL' })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    openEmailCompose({ subject: 'Project Discussion — NEXORA DIGITAL' })
+                  }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0066FF] text-white text-xs sm:text-sm font-semibold hover:bg-blue-600 transition-all shadow-xs cursor-pointer"
                 >
                   <Mail size={15} />
                   <span>Email Founder Directly</span>
                 </a>
                 <a
-                  href={`mailto:${CONTACT.email}`}
+                  href={getGmailComposeUrl({ subject: 'Project Discussion — NEXORA DIGITAL' })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    openEmailCompose({ subject: 'Project Discussion — NEXORA DIGITAL' })
+                  }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-[#131B2E] border border-[#E5EAF1] dark:border-white/10 text-[#0B1020] dark:text-white text-xs sm:text-sm font-semibold hover:bg-gray-100 dark:hover:bg-white/5 transition-all shadow-2xs"
                 >
                   <Mail size={14} className="text-[#0066FF] dark:text-[#38BDF8]" />

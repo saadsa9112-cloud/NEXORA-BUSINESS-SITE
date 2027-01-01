@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, CheckCircle, AlertCircle, Mail } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle, Mail, Copy, Check } from 'lucide-react'
 import { SERVICES_LIST, BUDGET_RANGES_PKR, BUDGET_RANGES_USD, CONTACT } from '../../data/siteData'
+import { openEmailCompose, getGmailComposeUrl } from '../../utils/emailAction'
 import { getRealVisitorGeo } from '../../utils/geoTracker'
 import MagneticButton from '../Motion/MagneticButton'
 import ScrollReveal from '../Motion/ScrollReveal'
@@ -48,6 +49,7 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
   const [lastSubmitted, setLastSubmitted] = useState(null)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | success
+  const [copiedDetails, setCopiedDetails] = useState(false)
 
   const activeBudgetRanges = currency === 'USD' ? BUDGET_RANGES_USD : BUDGET_RANGES_PKR
 
@@ -182,14 +184,22 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
       errors[name] ? 'border-red-400 bg-red-50/50 dark:bg-red-950/20' : ''
     }`
 
-  const emailSubject = encodeURIComponent(
-    lastSubmitted
-      ? (lastSubmitted.subject?.trim() || `Project Quote Request: ${lastSubmitted.service} — ${lastSubmitted.fullName}`)
-      : 'Project Inquiry — NEXORA DIGITAL'
-  )
-  const emailBody = lastSubmitted
-    ? encodeURIComponent(`Hello NEXORA DIGITAL!\n\nFull Name: ${lastSubmitted.fullName}\nBusiness: ${lastSubmitted.businessName || 'N/A'}\nEmail: ${lastSubmitted.email}\nService Requested: ${lastSubmitted.service}\nTarget Budget: ${lastSubmitted.budget || 'N/A'}\n\nProject Scope & Details:\n${lastSubmitted.details}`)
-    : CONTACT.emailBody
+  const plainSubject = lastSubmitted
+    ? (lastSubmitted.subject?.trim() || `Project Quote Request: ${lastSubmitted.service} — ${lastSubmitted.fullName}`)
+    : 'Project Inquiry — NEXORA DIGITAL'
+  const plainBody = lastSubmitted
+    ? `Hello NEXORA DIGITAL!\n\nFull Name: ${lastSubmitted.fullName}\nBusiness: ${lastSubmitted.businessName || 'N/A'}\nEmail: ${lastSubmitted.email}\nService Requested: ${lastSubmitted.service}\nTarget Budget: ${lastSubmitted.budget || 'N/A'}\n\nProject Scope & Details:\n${lastSubmitted.details}`
+    : "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project."
+
+  const handleCopyQuoteDetails = () => {
+    const text = `To: ${CONTACT.email}\nSubject: ${plainSubject}\n\n${plainBody}`
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopiedDetails(true)
+        setTimeout(() => setCopiedDetails(false), 2500)
+      }).catch(() => {})
+    }
+  }
 
   return (
     <section
@@ -214,7 +224,13 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
             {/* Direct Contact Details (Email Only) */}
             <div className="flex flex-col gap-4">
               <a
-                href={`mailto:${CONTACT.email}`}
+                href={getGmailComposeUrl({ subject: 'Project Inquiry — NEXORA DIGITAL' })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  openEmailCompose({ subject: 'Project Inquiry — NEXORA DIGITAL' })
+                }}
                 className="flex items-center gap-3 text-[#4B5563] dark:text-slate-300 hover:text-[#0066FF] dark:hover:text-[#38BDF8] transition-colors duration-200 text-sm group"
               >
                 <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#131B2E] text-[#0066FF] dark:text-[#38BDF8] border border-blue-100 dark:border-blue-500/20 shadow-xs group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center flex-shrink-0 transition-all">
@@ -261,12 +277,26 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
                         Send Another Inquiry
                       </button>
                       <a
-                        href={`mailto:${CONTACT.email}?subject=${emailSubject}&body=${emailBody}`}
+                        href={getGmailComposeUrl({ subject: plainSubject, body: plainBody })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          openEmailCompose({ subject: plainSubject, body: plainBody })
+                        }}
                         className="inline-flex items-center gap-2 px-6 py-3.5 bg-white dark:bg-[#131B2E] border border-[#E5EAF1] dark:border-white/15 hover:border-[#0066FF] text-[#0B1020] dark:text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-xs cursor-pointer"
                       >
                         <Mail size={16} aria-hidden="true" />
                         Email Full Details →
                       </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyQuoteDetails}
+                        className="inline-flex items-center gap-2 px-4 py-3.5 bg-[#F8FAFC] dark:bg-white/5 border border-[#E5EAF1] dark:border-white/10 hover:border-[#0066FF] text-[#4B5563] dark:text-slate-300 text-xs font-bold rounded-xl transition-all duration-200 cursor-pointer"
+                      >
+                        {copiedDetails ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                        <span>{copiedDetails ? 'Copied!' : 'Copy Details'}</span>
+                      </button>
                     </div>
                   </motion.div>
 

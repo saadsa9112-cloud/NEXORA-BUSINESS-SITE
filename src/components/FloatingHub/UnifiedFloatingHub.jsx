@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronUp, ChevronDown, X, Mail, Bot, FolderCheck, Sparkles, ArrowRight } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
+import { openEmailCompose } from '../../utils/emailAction'
 
 export default function UnifiedFloatingHub({ onOpenAi, onOpenTracker }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -40,7 +41,10 @@ export default function UnifiedFloatingHub({ onOpenAi, onOpenTracker }) {
     } else if (action === 'tracker') {
       if (onOpenTracker) onOpenTracker()
     } else if (action === 'email') {
-      window.location.href = `mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}&body=${CONTACT.emailBody}`
+      openEmailCompose({
+        subject: 'Project Inquiry — NEXORA DIGITAL',
+        body: "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project.",
+      })
     }
   }
 

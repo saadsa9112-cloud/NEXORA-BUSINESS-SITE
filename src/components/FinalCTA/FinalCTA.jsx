@@ -1,5 +1,6 @@
 import { Mail } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
+import { openEmailCompose, getGmailComposeUrl } from '../../utils/emailAction'
 import MagneticButton from '../Motion/MagneticButton'
 import ScrollReveal from '../Motion/ScrollReveal'
 
@@ -58,7 +59,19 @@ export default function FinalCTA() {
 
             <MagneticButton>
               <a
-                href={`mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}&body=${CONTACT.emailBody}`}
+                href={getGmailComposeUrl({
+                  subject: 'Project Inquiry — NEXORA DIGITAL',
+                  body: "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project.",
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  openEmailCompose({
+                    subject: 'Project Inquiry — NEXORA DIGITAL',
+                    body: "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project.",
+                  })
+                }}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-[#0B1020] border border-[#E5EAF1] dark:border-white/15 text-[#0B1020] dark:text-white font-semibold rounded-xl text-base transition-all duration-200 hover:border-[#0066FF] hover:text-[#0066FF] dark:hover:text-[#38BDF8]"
               >
                 <Mail size={18} aria-hidden="true" />

@@ -3,6 +3,7 @@ import { Menu, X, ArrowRight, Sun, Moon } from 'lucide-react'
 import { NAV_LINKS, CONTACT } from '../../data/siteData'
 import NexoraBrand from '../NexoraBrand/NexoraBrand'
 import { getInitialTheme, toggleTheme } from '../../utils/theme'
+import { openEmailCompose, getGmailComposeUrl } from '../../utils/emailAction'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -264,7 +265,17 @@ export default function Navbar() {
             Get Free Quote →
           </a>
           <a
-            href={`mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}`}
+            href={getGmailComposeUrl({ subject: 'Project Inquiry — NEXORA DIGITAL' })}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.preventDefault()
+              setMobileOpen(false)
+              openEmailCompose({
+                subject: 'Project Inquiry — NEXORA DIGITAL',
+                body: "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project.",
+              })
+            }}
             className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-white dark:bg-[#0B1020] border border-[#E5EAF1] dark:border-white/15 text-[#0B1020] dark:text-white text-sm font-semibold rounded-xl transition-all duration-200 hover:border-[#0066FF] hover:text-[#0066FF]"
           >
             Email Us

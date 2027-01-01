@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Mail, Zap } from 'lucide-react'
 import { CONTACT } from '../../data/siteData'
+import { openEmailCompose, getGmailComposeUrl } from '../../utils/emailAction'
 
 export default function FloatingActionBar() {
   const [visible, setVisible] = useState(false)
@@ -43,7 +44,16 @@ export default function FloatingActionBar() {
             {/* Quick Actions */}
             <div className="flex items-center gap-2 w-full">
               <a
-                href={`mailto:${CONTACT.email}?subject=${CONTACT.emailSubject}`}
+                href={getGmailComposeUrl({ subject: 'Project Inquiry — NEXORA DIGITAL' })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  openEmailCompose({
+                    subject: 'Project Inquiry — NEXORA DIGITAL',
+                    body: "Hello NEXORA DIGITAL, I'm interested in your services and would like to discuss my project.",
+                  })
+                }}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-blue-50 dark:hover:bg-blue-500/15 text-[#0B1020] dark:text-white hover:text-[#0066FF] dark:hover:text-[#38BDF8] border border-[#E5EAF1] dark:border-white/10 transition-all text-xs font-semibold"
               >
                 <Mail size={13} />
