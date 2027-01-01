@@ -9,8 +9,8 @@ import ScrollReveal from '../Motion/ScrollReveal'
 const INITIAL_FIELDS = {
   fullName: '',
   businessName: '',
-  whatsapp: '',
   email: '',
+  subject: '',
   service: '',
   budget: '',
   details: '',
@@ -94,8 +94,8 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
           id: `MSG-${Math.floor(1000 + Math.random() * 9000)}`,
           fullName: fields.fullName.trim(),
           businessName: fields.businessName.trim() || 'Not Specified',
-          whatsapp: fields.whatsapp.trim(),
-          email: fields.email.trim() || 'Not Specified',
+          email: fields.email.trim(),
+          subject: fields.subject.trim() || `New Project Quote: ${fields.service} — ${fields.fullName.trim()}`,
           service: fields.service,
           budget: fields.budget || 'Not Specified',
           currency: currency,
@@ -122,21 +122,50 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
 
     try {
       saveInboxMessage()
-      
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode({
-          'form-name': 'contact',
-          'full-name': fields.fullName.trim(),
-          'business-name': fields.businessName.trim() || 'Not Specified',
-          'whatsapp': fields.whatsapp.trim(),
-          'email': fields.email.trim() || 'Not Specified',
-          'service': fields.service,
-          'budget': fields.budget || 'Not Specified',
-          'details': fields.details.trim(),
+
+      const resolvedSubject =
+        fields.subject.trim() ||
+        `New Project Quote: ${fields.service} — ${fields.fullName.trim()}`
+
+      const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
+      const requests = [
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: encode({
+            'form-name': 'contact',
+            'full-name': fields.fullName.trim(),
+            'business-name': fields.businessName.trim() || 'Not Specified',
+            'email': fields.email.trim(),
+            'subject': resolvedSubject,
+            'service': fields.service,
+            'budget': fields.budget || 'Not Specified',
+            'details': fields.details.trim(),
+          }),
         }),
-      })
+      ]
+
+      if (web3FormsKey && web3FormsKey !== 'YOUR_ACCESS_KEY_HERE') {
+        requests.push(
+          fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: web3FormsKey,
+              subject: resolvedSubject,
+              from_name: fields.fullName.trim(),
+              replyto: fields.email.trim(),
+              email: fields.email.trim(),
+              business: fields.businessName.trim() || 'Not Specified',
+              service: fields.service,
+              budget: `${fields.budget || 'Not Specified'} (${currency})`,
+              message: fields.details.trim(),
+            }),
+          })
+        )
+      }
+
+      await Promise.allSettled(requests)
 
       setStatus('success')
       setFields(INITIAL_FIELDS)
@@ -155,7 +184,7 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
 
   const emailSubject = encodeURIComponent(
     lastSubmitted
-      ? `Project Quote Request: ${lastSubmitted.service} — ${lastSubmitted.fullName}`
+      ? (lastSubmitted.subject?.trim() || `Project Quote Request: ${lastSubmitted.service} — ${lastSubmitted.fullName}`)
       : 'Project Inquiry — NEXORA DIGITAL'
   )
   const emailBody = lastSubmitted
@@ -319,8 +348,9 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
                           name="email"
                           value={fields.email}
                           onChange={handleChange}
-                          placeholder="yourname@example.com (Optional)"
+                          placeholder="yourname@example.com"
                           autoComplete="email"
+                          aria-required="true"
                           aria-invalid={!!errors.email}
                           aria-describedby={errors.email ? 'email-error' : undefined}
                           className={inputClass('email')}
@@ -330,6 +360,22 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
                             <AlertCircle size={12} aria-hidden="true" /> {errors.email}
                           </p>
                         )}
+                      </div>
+
+                      {/* 4. Custom Subject Line */}
+                      <div className="sm:col-span-2">
+                        <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wider text-[#0B1020] dark:text-white mb-1.5">
+                          Subject Line <span className="text-[10px] font-normal normal-case text-[#6B7280] dark:text-slate-400">(Optional — auto-filled if blank)</span>
+                        </label>
+                        <input
+                          type="text"
+                          id="subject"
+                          name="subject"
+                          value={fields.subject}
+                          onChange={handleChange}
+                          placeholder="e.g. Custom E-Commerce Store & SEO Proposal"
+                          className={inputClass('subject')}
+                        />
                       </div>
 
                       {/* 5. Service Required * */}
