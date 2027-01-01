@@ -145,6 +145,21 @@ export default function QuoteForm({ currency = 'PKR', setCurrency }) {
             'details': fields.details.trim(),
           }),
         }),
+        fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: resolvedSubject,
+            _replyto: fields.email.trim(),
+            _template: 'table',
+            'Full Name': fields.fullName.trim(),
+            'Business Name': fields.businessName.trim() || 'Not Specified',
+            'Client Email': fields.email.trim(),
+            'Service Required': fields.service,
+            'Target Budget': `${fields.budget || 'Not Specified'} (${currency})`,
+            'Project Details': fields.details.trim(),
+          }),
+        }),
       ]
 
       if (web3FormsKey && web3FormsKey !== 'YOUR_ACCESS_KEY_HERE') {
