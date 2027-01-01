@@ -95,7 +95,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                       'Responsive Mobile-First UI/UX',
                       'Ultra-Fast PageSpeed Optimization',
                       'Technical SEO & Schema Markup',
-                      'Lead Capture & WhatsApp Integration',
+                      'Lead Capture & Direct Email Integration',
                       'Secure Cloud Hosting Deployment',
                       'Admin Dashboard & CMS Setup'
                     ]).map((item, idx) => (

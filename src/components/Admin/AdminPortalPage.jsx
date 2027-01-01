@@ -1610,16 +1610,10 @@ END OF REPORT — NEXORA DIGITAL ENTERPRISE OS
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div className="p-3 bg-black/40 rounded-xl border border-white/10 space-y-1">
-                          <span className="text-gray-400 font-bold block text-[10px] uppercase">WhatsApp Number</span>
-                          <a
-                            href={`https://wa.me/${msg.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${msg.fullName}, thank you for contacting NEXORA DIGITAL regarding ${msg.service}. We have reviewed your project requirements.`)}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-emerald-400 font-bold font-mono hover:underline flex items-center gap-1.5 text-sm"
-                          >
-                            <Phone size={14} />
-                            <span>{msg.whatsapp}</span>
-                          </a>
+                          <span className="text-gray-400 font-bold block text-[10px] uppercase">Subject Line</span>
+                          <span className="text-white font-semibold block truncate">
+                            {msg.subject || `Project Quote: ${msg.service}`}
+                          </span>
                         </div>
 
                         <div className="p-3 bg-black/40 rounded-xl border border-white/10 space-y-1">
@@ -1685,13 +1679,11 @@ END OF REPORT — NEXORA DIGITAL ENTERPRISE OS
                           <span>🤖 Generate AI Proposal Pitch</span>
                         </button>
                         <a
-                          href={`https://wa.me/${msg.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${msg.fullName}, thank you for contacting NEXORA DIGITAL regarding ${msg.service}. We have reviewed your project requirements.`)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-xl flex items-center gap-2 transition-all shadow-md cursor-pointer"
+                          href={`mailto:${msg.email}?subject=${encodeURIComponent(msg.subject || `Re: ${msg.service} — NEXORA DIGITAL`)}&body=${encodeURIComponent(`Hello ${msg.fullName},\n\nThank you for contacting NEXORA DIGITAL regarding ${msg.service}. We have reviewed your project requirements.`)}`}
+                          className="px-4 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs rounded-xl flex items-center gap-2 transition-all shadow-md cursor-pointer"
                         >
                           <Send size={14} />
-                          <span>Reply on WhatsApp</span>
+                          <span>Reply via Email</span>
                         </a>
                       </div>
                     </div>
@@ -2442,11 +2434,11 @@ END OF REPORT — NEXORA DIGITAL ENTERPRISE OS
                 </div>
               </div>
 
-              {/* Ready-to-Send WhatsApp Pitch Text */}
+              {/* Ready-to-Send Email Pitch Text */}
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <label className="font-bold text-gray-300 uppercase tracking-wider">
-                    Ready-To-Send WhatsApp Pitch Message
+                    Ready-To-Send Email Pitch Message
                   </label>
                   <button
                     type="button"
@@ -2472,13 +2464,11 @@ END OF REPORT — NEXORA DIGITAL ENTERPRISE OS
                 </button>
 
                 <a
-                  href={`https://wa.me/${aiProposalModalMsg.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(dynamicPitchText)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-xl flex items-center gap-2 shadow-md cursor-pointer"
+                  href={`mailto:${aiProposalModalMsg.email}?subject=${encodeURIComponent(aiProposalModalMsg.subject || `Executive Proposal: ${aiProposalModalMsg.service} — NEXORA DIGITAL`)}&body=${encodeURIComponent(dynamicPitchText)}`}
+                  className="px-4 py-2.5 bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-xs rounded-xl flex items-center gap-2 shadow-md cursor-pointer"
                 >
                   <Send size={14} />
-                  <span>Send Pitch via WhatsApp</span>
+                  <span>Send Pitch via Email</span>
                 </a>
               </div>
             </div>

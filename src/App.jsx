@@ -346,7 +346,7 @@ export default function App() {
       {/* Interactive Desktop Floating Dock (Hidden on mobile) */}
       <FloatingActionBar />
 
-      {/* Unified Mobile & Desktop Action Hub (Wraps WhatsApp, AI Assistant, and Project Progress) */}
+      {/* Unified Mobile & Desktop Action Hub (Wraps Email, AI Assistant, and Project Progress) */}
       <UnifiedFloatingHub
         onOpenAi={() => setIsAiModalOpen(true)}
         onOpenTracker={() => setIsClientPortalOpen(true)}

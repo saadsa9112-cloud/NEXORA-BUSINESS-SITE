@@ -141,7 +141,7 @@ export default function UnifiedFloatingHub({ onOpenAi, onOpenTracker }) {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? 'Close Quick Actions Menu' : 'Open WhatsApp, AI Assistant and Project Progress Menu'}
+        aria-label={isOpen ? 'Close Quick Actions Menu' : 'Open Email, AI Assistant and Project Progress Menu'}
         aria-expanded={isOpen}
         className={`flex items-center gap-2.5 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer border ${
           isOpen
